@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Симулятор колледжа — Последний курс</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div id="splash-screen" class="splash-screen">
+  <div class="splash-content">
+    <div class="splash-brand">
+      <div class="splash-mark">CL&middot;S</div>
+      <h1 class="splash-title">Жизнь в колледже</h1>
+      <p class="splash-subtitle">Симулятор последнего курса</p>
+    </div>
+    <p class="splash-tagline">
+      120 дней. Пять временных слотов в день. Десятки случайных событий. Восемь концовок.
+      <br />Энергия, сон и средний балл — каждый хочет своего.
+    </p>
+    <div class="splash-actions">
+      <button id="btn-splash-new"      class="splash-btn splash-btn-primary">Новая игра</button>
+      <button id="btn-splash-continue" class="splash-btn">Продолжить</button>
+    </div>
+    <footer class="splash-footer">
+      Vanilla JS &middot; localStorage &middot; Без сборки
+    </footer>
+  </div>
+</div>
+
+<div id="app" class="app-hidden">
+
+  <header class="app-header">
+    <div class="header-row">
+      <div class="header-brand">
+        <span class="app-title">Симулятор колледжа</span>
+        <span class="app-subtitle">Последний курс</span>
+      </div>
+      <div class="header-meta">
+        <span id="day-display">День 1 / 120</span>
+        <span id="exam-chip" class="exam-chip hidden" title="До ближайшего экзамена"></span>
+        <span id="slot-badge">Утро</span>
+      </div>
+    </div>
+    <div class="header-sub">
+      <div class="day-track">
+        <div id="day-progress-bar"></div>
+      </div>
+      <div id="slot-progress"></div>
+    </div>
+  </header>
+
+  <main class="app-main">
+
+    <aside class="panel stats-panel">
+      <h2 class="panel-title">Параметры</h2>
+      <div id="stats-container"></div>
+
+      <div class="sub-section">
+        <h2 class="panel-title">Отношения</h2>
+        <div id="npc-container" class="npc-container"></div>
+      </div>
+
+      <div class="sub-section">
+        <h2 class="panel-title">Инвентарь</h2>
+        <div id="inventory-container" class="inventory-container"></div>
+      </div>
+    </aside>
+
+    <section class="panel actions-panel">
+      <div class="slot-header">
+        <span id="current-slot-label">Утро</span>
+        <p id="slot-hint">Выберите, как провести это время:</p>
+      </div>
+      <div id="actions-container"></div>
+      <div class="continue-wrapper">
+        <button id="btn-continue" class="hidden">Следующий слот &rarr;</button>
+      </div>
+    </section>
+
+    <aside class="panel log-panel">
+      <h2 class="panel-title">Журнал действий</h2>
+      <ul id="log-list"></ul>
+    </aside>
+
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-left">
+      <button id="btn-new-game">Новая игра</button>
+      <button id="btn-help" class="btn-help" title="Как играть">Как играть</button>
+    </div>
+    <div class="footer-right">
+      <span class="autosave-note">&#10003; Прогресс сохраняется автоматически</span>
+      <span class="footer-version">v1.0</span>
+    </div>
+  </footer>
+
+</div>
+
+<div id="modal-overlay" class="modal-overlay" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <h2 id="modal-title" class="modal-title"></h2>
+    <div id="modal-body" class="modal-body"></div>
+    <div id="modal-actions" class="modal-actions"></div>
+  </div>
+</div>
+
+<div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="false"></div>
+
+<script src="js/config.js"></script>
+<script src="js/gameState.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/events.js"></script>
+<script src="js/actions.js"></script>
+<script src="js/gameLoop.js"></script>
+<script src="js/ui.js"></script>
+
+<script>
+  (function () {
+    'use strict';
+    var saved = loadGame();
+    initState(saved);
+    initUI();
+  }());
+</script>
+
+</body>
+</html>
